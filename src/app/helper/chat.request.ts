@@ -5,7 +5,7 @@ export async function makeChatRequest(
 ) {
   try {
     const response = await fetch(
-      "https://intern-test-frontend-mbcr.onrender.com/chat",
+      `${process.env.NEXT_PUBLIC_API_URL}/chat`,
       {
         method: "POST",
         headers: {
