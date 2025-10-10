@@ -84,12 +84,20 @@ export default function ChatInterface() {
         // Handle flow data
         const toolKey = data.tool?.id || data.type
         if (currentToolId !== toolKey) {
-          const nodeId = `node-${nodeCounter++}`
+          const nodeId = `node-${nodeCounter}`
           currentToolId = toolKey
           currentNodeId = nodeId
 
           const x = nodeCounter * 300
-          const y = 200 + Math.sin(nodeCounter * 0.5) * 150
+          // Alternating sine wave extremes: even nodes at top, odd at bottom
+          let y = 300 // center
+          if (nodeCounter > 0 && nodeCounter < nodes.length + 1) {
+            if (nodeCounter % 2 === 1) {
+              y = 150 // top extreme
+            } else {
+              y = 450 // bottom extreme
+            }
+          }
 
           const newNode: Node = {
             id: nodeId,
@@ -101,14 +109,15 @@ export default function ChatInterface() {
               tool: data.tool,
               timestamp: data.timestamp,
               type: data.type,
-              nodeIndex: nodeCounter
+              nodeIndex: nodeCounter + 1
             }
           }
 
           nodes.push(newNode)
+          nodeCounter++
 
-          if (nodeCounter > 1) {
-            const prevNodeId = `node-${nodeCounter - 1}`
+          if (nodes.length > 1) {
+            const prevNodeId = `node-${nodeCounter - 2}`
             const newEdge: Edge = {
               id: `edge-${edgeCounter++}`,
               source: prevNodeId,
@@ -139,12 +148,16 @@ export default function ChatInterface() {
           }
         }
 
-        // Update message with flow data
+        // Update message with flow data and localStorage for real-time updates
+        const currentFlowData = { nodes: [...nodes], edges: [...edges] }
         setMessages(prev => prev.map(msg => 
           msg.id === messageId 
-            ? { ...msg, flowData: { nodes: [...nodes], edges: [...edges] } }
+            ? { ...msg, flowData: currentFlowData }
             : msg
         ))
+        
+        // Update localStorage for real-time flow page updates
+        localStorage.setItem('currentFlowData', JSON.stringify(currentFlowData))
       })
     } catch (error) {
       console.error('Chat request failed:', error)
@@ -321,7 +334,7 @@ export default function ChatInterface() {
                     </div>
                   )}
                   <p className="whitespace-pre-wrap">{message.content}</p>
-                  {message.type === 'assistant' && message.flowData && message.flowData.nodes.length > 0 && (
+                  {message.type === 'assistant' && message.flowData && message.flowData.nodes.length > 0 && !isLoading && (
                     <Button
                       onClick={() => openFlowView(message.flowData!)}
                       variant="outline"
@@ -344,10 +357,22 @@ export default function ChatInterface() {
                     <div className="w-2 h-2 bg-blue-400 rounded-full animate-pulse"></div>
                     AI Assistant is thinking...
                   </div>
-                  <div className="flex space-x-1">
-                    <div className="w-3 h-3 bg-gradient-to-r from-blue-400 to-purple-500 rounded-full animate-bounce"></div>
-                    <div className="w-3 h-3 bg-gradient-to-r from-purple-400 to-pink-500 rounded-full animate-bounce" style={{animationDelay: '0.1s'}}></div>
-                    <div className="w-3 h-3 bg-gradient-to-r from-pink-400 to-red-500 rounded-full animate-bounce" style={{animationDelay: '0.2s'}}></div>
+                  <div className="flex items-center gap-3">
+                    <div className="flex space-x-1">
+                      <div className="w-3 h-3 bg-gradient-to-r from-blue-400 to-purple-500 rounded-full animate-bounce"></div>
+                      <div className="w-3 h-3 bg-gradient-to-r from-purple-400 to-pink-500 rounded-full animate-bounce" style={{animationDelay: '0.1s'}}></div>
+                      <div className="w-3 h-3 bg-gradient-to-r from-pink-400 to-red-500 rounded-full animate-bounce" style={{animationDelay: '0.2s'}}></div>
+                    </div>
+                    {messages.length > 0 && messages[messages.length - 1]?.flowData?.nodes.length > 0 && (
+                      <Button
+                        onClick={() => openFlowView(messages[messages.length - 1].flowData!)}
+                        variant="outline"
+                        size="sm"
+                        className="bg-gradient-to-r from-purple-500 to-blue-500 text-white border-0 hover:from-purple-600 hover:to-blue-600 transition-all duration-300 text-xs px-2 py-1"
+                      >
+                        🔍 View Workflow
+                      </Button>
+                    )}
                   </div>
                 </div>
               </div>

@@ -1,5 +1,6 @@
 "use client"
-import ToolNode from '@/components/app/Toolnode'
+
+import ToolNode from '@/components/app/ToolNode'
 import { useEffect } from 'react'
 import ReactFlow, { Background, Controls, useEdgesState, useNodesState } from 'reactflow'
 import 'reactflow/dist/style.css'
@@ -33,11 +34,15 @@ export default function FlowPage() {
 
     handleStorageChange() // Initial load
     
-    // Listen for storage changes
+    // Listen for storage changes from other windows
     window.addEventListener('storage', handleStorageChange)
+    
+    // Poll for updates every 500ms for same-window updates
+    const interval = setInterval(handleStorageChange, 500)
     
     return () => {
       window.removeEventListener('storage', handleStorageChange)
+      clearInterval(interval)
     }
   }, [setNodes, setEdges])
 
@@ -58,8 +63,14 @@ export default function FlowPage() {
         className="bg-gradient-to-br from-gray-50 to-blue-50"
         defaultEdgeOptions={{
           animated: true,
-          style: { strokeWidth: 3, stroke: '#3b82f6' },
-          type: 'smoothstep'
+          style: { strokeWidth: 4, stroke: '#3b82f6' },
+          type: 'smoothstep',
+          markerEnd: {
+            type: 'arrowclosed',
+            color: '#3b82f6',
+            width: 20,
+            height: 20
+          }
         }}
       >
         <Background />
