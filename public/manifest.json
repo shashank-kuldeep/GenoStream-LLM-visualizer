@@ -1,0 +1,16 @@
+{
+  "name": "AI Assistant Flow Visualizer",
+  "short_name": "AI Flow",
+  "description": "Real-time AI workflow visualization with interactive tool execution flow",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#6366f1",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "any",
+      "type": "image/x-icon"
+    }
+  ]
+}

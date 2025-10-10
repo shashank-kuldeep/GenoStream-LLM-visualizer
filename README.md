@@ -11,6 +11,25 @@
 
 <img src="https://user-images.githubusercontent.com/74038190/212284100-561aa473-3905-4a80-b561-0d28506553ee.gif" width="700">
 
+## 🎬 Live Demo
+
+<div align="center">
+
+### 🚀 See It In Action!
+
+[![Demo Video](https://img.shields.io/badge/🎥_Watch_Demo-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://drive.google.com/file/d/1cBl_PKwPFlsodS7fz9QYYf3nslkCoKfx/view?usp=drive_link)
+
+*Click above to watch the full application demo showcasing real-time AI workflow visualization*
+
+<img src="https://user-images.githubusercontent.com/74038190/212284158-e840e285-664b-44d7-b79b-e264b5e54825.gif" width="50">
+
+**What you'll see in the demo:**
+- 💬 Interactive chat interface with streaming responses
+- 🌊 Real-time workflow visualization with sine wave positioning
+- 🎯 Dynamic node creation and status updates
+- ⚡ Cross-window synchronization in action
+- 🎨 Beautiful animations and transitions
+
 </div>
 
 ## ✨ Features That Sparkle
