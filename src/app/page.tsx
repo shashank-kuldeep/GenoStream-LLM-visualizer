@@ -1,11 +1,9 @@
-import Image from "next/image";
+import ChatInterface from "@/components/app/ChatInterface";
+import React from "react";
+
 
 export default function Home() {
   return (
-   <>
-    <div>
-      Hello from kuldeep
-    </div>
-   </>
+    <ChatInterface />
   );
 }
