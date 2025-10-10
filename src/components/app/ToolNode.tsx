@@ -10,7 +10,7 @@ interface ToolNodeProps {
       name: string
       id: string
       status: 'pending' | 'running' | 'completed' | 'failed'
-      result: any
+      result: Record<string, unknown> | string | number | boolean | null
     }
     timestamp: string
     type: string

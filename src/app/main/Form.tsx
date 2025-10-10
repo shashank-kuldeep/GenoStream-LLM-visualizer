@@ -54,7 +54,7 @@ export default function FormDemo() {
     }
   }, [response])
 
-  const onConnect = useCallback((params: any) => setEdges((eds) => addEdge(params, eds)), [])
+  const onConnect = useCallback((params: Parameters<typeof addEdge>[0]) => setEdges((eds) => addEdge(params, eds)), [setEdges])
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setIsLoading(true)

@@ -1,3 +1,4 @@
+import type { StreamResponse } from '../types/stream.interface';
 
 export async function makeChatRequest(
   message: string,
@@ -35,7 +36,7 @@ export async function makeChatRequest(
         try {
           const data = JSON.parse(line) as StreamResponse;
           onChunk(data);
-        } catch (e) {}
+        } catch {}
       }
     }
   } catch (err) {
