@@ -78,7 +78,7 @@ export default function ToolNode({ data }: ToolNodeProps) {
           >
             <Handle type="target" position={Position.Left} />
             
-            {/* Animated rings for running tools */}
+
             {data.tool?.status === 'running' && (
               <>
                 <div className="absolute inset-0 rounded-md border-2 border-cyan-400 animate-ping opacity-75"></div>
@@ -87,7 +87,7 @@ export default function ToolNode({ data }: ToolNodeProps) {
               </>
             )}
             
-            {/* Completion celebration effect */}
+
             {data.tool?.status === 'completed' && (
               <>
                 <div className="absolute -inset-1 rounded-md border-2 border-green-400 animate-pulse opacity-60"></div>
@@ -95,7 +95,7 @@ export default function ToolNode({ data }: ToolNodeProps) {
               </>
             )}
             
-            {/* Special animation for starting node */}
+
             {isFirstNode && (
               <>
                 <div className="absolute -inset-1 rounded-md border-2 border-purple-400 animate-pulse opacity-75"></div>

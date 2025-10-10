@@ -2,7 +2,7 @@
 
 import ToolNode from '@/components/app/ToolNode'
 import { useEffect } from 'react'
-import ReactFlow, { Background, Controls, useEdgesState, useNodesState } from 'reactflow'
+import ReactFlow, { Background, Controls, useEdgesState, useNodesState, MarkerType } from 'reactflow'
 import 'reactflow/dist/style.css'
 
 
@@ -66,7 +66,7 @@ export default function FlowPage() {
           style: { strokeWidth: 4, stroke: '#3b82f6' },
           type: 'smoothstep',
           markerEnd: {
-            type: 'arrowclosed',
+            type: MarkerType.ArrowClosed,
             color: '#3b82f6',
             width: 20,
             height: 20

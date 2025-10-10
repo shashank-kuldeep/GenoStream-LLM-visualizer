@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 
 import { Node, Edge } from 'reactflow'
-import Link from 'next/link'
+
 import { makeChatRequest } from '@/app/helper/chat.request'
 
 interface Message {
@@ -175,20 +175,20 @@ export default function ChatInterface() {
     <div className={`relative overflow-hidden transition-all duration-700 ease-in-out ${
       isExpanded ? 'min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50' : 'min-h-screen flex items-center justify-center bg-gradient-to-br from-purple-100 via-blue-50 to-indigo-100'
     }`}>
-      {/* Animated Background Elements */}
+
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {/* Large floating orbs */}
+
         <div className="absolute -top-40 -right-40 w-80 h-80 bg-gradient-to-br from-blue-400/20 to-purple-600/20 rounded-full blur-3xl animate-pulse"></div>
         <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-gradient-to-tr from-indigo-400/20 to-pink-600/20 rounded-full blur-3xl animate-pulse" style={{animationDelay: '1s'}}></div>
         <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-gradient-to-r from-cyan-400/10 to-blue-600/10 rounded-full blur-2xl animate-spin" style={{animationDuration: '20s'}}></div>
         
-        {/* Floating geometric shapes */}
+
         <div className="absolute top-20 left-20 w-16 h-16 border-2 border-blue-300/30 rotate-45 animate-float" style={{animationDelay: '0s'}}></div>
         <div className="absolute top-40 right-32 w-12 h-12 bg-purple-400/20 rounded-full animate-float-reverse" style={{animationDelay: '1s'}}></div>
         <div className="absolute bottom-32 left-1/4 w-8 h-8 bg-gradient-to-r from-pink-400/30 to-orange-400/30 transform rotate-12 animate-float" style={{animationDelay: '2s'}}></div>
         <div className="absolute top-1/3 right-20 w-6 h-20 bg-gradient-to-b from-cyan-300/20 to-blue-500/20 rounded-full animate-sway" style={{animationDelay: '0.5s'}}></div>
         
-        {/* Moving lines/paths */}
+
         <div className="absolute top-0 left-0 w-full h-full">
           <svg className="w-full h-full opacity-20">
             <path d="M0,100 Q250,50 500,100 T1000,100" stroke="url(#gradient1)" strokeWidth="2" fill="none" className="animate-draw" />
@@ -207,7 +207,7 @@ export default function ChatInterface() {
           </svg>
         </div>
         
-        {/* Orbiting elements */}
+
         <div className="absolute top-1/4 left-1/4 w-32 h-32 animate-orbit">
           <div className="w-3 h-3 bg-blue-400/50 rounded-full"></div>
         </div>
@@ -216,7 +216,7 @@ export default function ChatInterface() {
         </div>
       </div>
       
-      {/* Floating Particles & Interactive Elements */}
+
       {!isExpanded && (
         <>
           <div className="absolute inset-0 pointer-events-none">
@@ -238,7 +238,7 @@ export default function ChatInterface() {
             ))}
           </div>
           
-          {/* Floating Icons */}
+
           <div className="absolute inset-0 pointer-events-none">
             {['🤖', '💬', '⚡', '🚀', '✨', '🔮'].map((icon, i) => (
               <div
@@ -256,7 +256,7 @@ export default function ChatInterface() {
             ))}
           </div>
           
-          {/* Connecting Lines Animation */}
+
           <div className="absolute inset-0 pointer-events-none opacity-30">
             <svg className="w-full h-full">
               {[...Array(5)].map((_, i) => (
@@ -287,7 +287,7 @@ export default function ChatInterface() {
         isExpanded ? 'h-screen flex flex-col' : ''
       }`}>
         
-        {/* Header */}
+
         <div className={`text-center transition-all duration-700 ${
           isExpanded ? 'mb-4 flex-shrink-0' : 'mb-8'
         }`}>
@@ -313,7 +313,7 @@ export default function ChatInterface() {
           )}
         </div>
 
-        {/* Messages Container */}
+
         {isExpanded && (
           <div className="flex-1 overflow-y-auto mb-4 space-y-4 bg-white/50 backdrop-blur-sm rounded-xl p-4 border border-white/20 shadow-xl">
             {messages.map((message, index) => (
@@ -363,7 +363,7 @@ export default function ChatInterface() {
                       <div className="w-3 h-3 bg-gradient-to-r from-purple-400 to-pink-500 rounded-full animate-bounce" style={{animationDelay: '0.1s'}}></div>
                       <div className="w-3 h-3 bg-gradient-to-r from-pink-400 to-red-500 rounded-full animate-bounce" style={{animationDelay: '0.2s'}}></div>
                     </div>
-                    {messages.length > 0 && messages[messages.length - 1]?.flowData?.nodes.length > 0 && (
+                    {messages.length > 0 && messages[messages.length - 1]?.flowData?.nodes && messages[messages.length - 1].flowData!.nodes.length > 0 && (
                       <Button
                         onClick={() => openFlowView(messages[messages.length - 1].flowData!)}
                         variant="outline"
@@ -381,7 +381,7 @@ export default function ChatInterface() {
           </div>
         )}
 
-        {/* Input Form */}
+
         <form onSubmit={handleSubmit} className={`flex gap-3 flex-shrink-0 transition-all duration-500 ${
           isExpanded ? 'bg-white/50 backdrop-blur-sm rounded-xl p-4 border border-white/20 shadow-lg' : 'bg-white/80 backdrop-blur-sm rounded-2xl p-4 shadow-2xl border border-white/30'
         }`}>
@@ -416,7 +416,7 @@ export default function ChatInterface() {
         </form>
       </div>
       
-      {/* Custom CSS */}
+
       <style jsx global>{`
         @keyframes slide-in {
           from {

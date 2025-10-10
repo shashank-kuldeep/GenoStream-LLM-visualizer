@@ -16,9 +16,9 @@ import {
   FormMessage,
 } from "@/components/ui/form"
 import { Input } from "@/components/ui/input"
-import Link from 'next/link'
+
 import { makeChatRequest } from "../helper/chat.request"
-import ToolNode from "@/components/app/Toolnode"
+import ToolNode from "@/components/app/ToolNode"
 
 const formSchema = z.object({
   message: z.string().min(2, {
@@ -71,19 +71,19 @@ export default function FormDemo() {
     localStorage.removeItem('flowData')
     
     await makeChatRequest(values.message, (data) => {
-      // Add text content to response
+
       if (data.type === 'text' && data.content) {
         setResponse(prev => prev + data.content)
       }
       
-      // Check if we need a new node (tool changed or different type)
+
       const toolKey = data.tool?.id || data.type
       if (currentToolId.current !== toolKey) {
         const nodeId = `node-${nodeCounter.current++}`
         currentToolId.current = toolKey
         currentNodeId.current = nodeId
         
-        // Create new flow node with sine wave positioning
+
         const x = nodeCounter.current * 300
         const y = 200 + Math.sin(nodeCounter.current * 0.5) * 150
         
@@ -104,7 +104,7 @@ export default function FormDemo() {
         setNodes(prev => {
           const newNodes = [...prev, newNode]
           
-          // Connect to previous node
+
           if (nodeCounter.current > 1) {
             const prevNodeId = `node-${nodeCounter.current - 2}`
             const newEdge: Edge = {
@@ -121,12 +121,12 @@ export default function FormDemo() {
             }
             setEdges(currentEdges => {
               const newEdges = [...currentEdges, newEdge]
-              // Sync with flow page using current state
+
               localStorage.setItem('flowData', JSON.stringify({ nodes: newNodes, edges: newEdges }))
               return newEdges
             })
           } else {
-            // First node, sync with current edges
+
             setEdges(currentEdges => {
               localStorage.setItem('flowData', JSON.stringify({ nodes: newNodes, edges: currentEdges }))
               return currentEdges
@@ -136,7 +136,7 @@ export default function FormDemo() {
           return newNodes
         })
       } else {
-        // Update existing node content
+
         if (currentNodeId.current) {
           setNodes(prev => {
             const updatedNodes = prev.map(node => 
@@ -152,7 +152,7 @@ export default function FormDemo() {
                   }
                 : node
             )
-            // Sync with flow page using current edges
+
             setEdges(currentEdges => {
               localStorage.setItem('flowData', JSON.stringify({ nodes: updatedNodes, edges: currentEdges }))
               return currentEdges
@@ -166,16 +166,7 @@ export default function FormDemo() {
     setIsLoading(false)
   }
   
-  function getNodeColor(type: string) {
-    switch (type) {
-      case 'text': return '#e3f2fd'
-      case 'tool_call': return '#fff3e0'
-      case 'tool_result': return '#e8f5e8'
-      case 'error': return '#ffebee'
-      case 'done': return '#f3e5f5'
-      default: return '#f5f5f5'
-    }
-  }
+
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
@@ -199,11 +190,9 @@ export default function FormDemo() {
           <Button type="submit" disabled={isLoading}>
             {isLoading ? 'Loading...' : 'Submit'}
           </Button>
-          <Link href="/flow" target="_blank">
-            <Button type="button" variant="outline">
-              Open Flow View
-            </Button>
-          </Link>
+          <Button type="button" variant="outline" onClick={() => window.open('/flow', '_blank')}>
+            Open Flow View
+          </Button>
         </div>
       </form>
       <div className="mt-4 grid grid-cols-2 gap-4">
